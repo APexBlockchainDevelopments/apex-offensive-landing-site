@@ -592,6 +592,13 @@
     border-top: 1px solid var(--border);
   }
 
+  .proof-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+  }
+
   /* ─── STATS ROW ─── */
   .stats-row {
     display: grid;
@@ -627,6 +634,45 @@
     text-transform: uppercase;
     color: var(--text-muted);
   }
+
+  /* ─── PAID FINDINGS ─── */
+  .finding-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 40px;
+    align-items: baseline;
+    margin-top: 12px;
+    padding: 28px 32px;
+    border: 1px solid var(--border);
+    background: var(--bg-2);
+  }
+
+  .finding-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .finding-text {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .finding-link {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    justify-self: start;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  .finding-link:hover { border-bottom-color: var(--text); }
 
   /* ─── CONTACT ─── */
   #contact { background: var(--bg-2); }
@@ -801,7 +847,7 @@
     .hero-sidebar { display: none; }
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .diff-layout { grid-template-columns: 1fr; }
-    .proof-grid { grid-template-columns: repeat(2, 1fr); }
+    #proof .proof-grid { grid-template-columns: repeat(2, 1fr); }
     .stats-row { grid-template-columns: repeat(2, 1fr); }
     .contact-layout { grid-template-columns: 1fr; }
     #services .intro { grid-template-columns: 1fr; gap: 24px; }
@@ -812,8 +858,12 @@
     section, #hero { padding-left: 24px; padding-right: 24px; }
     .nav-links { display: none; }
     .services-grid { grid-template-columns: 1fr; }
-    .proof-grid { grid-template-columns: 1fr; }
+    #proof .proof-grid { grid-template-columns: 1fr; }
+    .proof-head { grid-template-columns: 1fr; gap: 24px; }
     .stats-row { grid-template-columns: 1fr 1fr; }
+    .stat-cell { padding: 24px 18px; }
+    .stat-num { font-size: 34px; }
+    .finding-row { grid-template-columns: 1fr; gap: 14px; padding: 24px; }
     footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
     .form-row { grid-template-columns: 1fr; }
   }
@@ -1050,7 +1100,7 @@
 <!-- PROOF -->
 <section id="proof">
   <div class="section-label">Exploit Scenarios</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;">
+  <div class="proof-head">
     <h2>What real<br><em>exploitation</em> looks like.</h2>
     <p style="font-size:15px;font-weight:300;color:var(--text-muted);line-height:1.8;">Representative scenarios from our engagements—demonstrating the types of exploit chains and impact-level findings we uncover. Details redacted for client confidentiality.</p>
   </div>
@@ -1140,6 +1190,12 @@
       <div class="stat-num">Full<span>.</span></div>
       <div class="stat-label">kill chain documented, not just individual findings</div>
     </div>
+  </div>
+
+  <div class="finding-row">
+    <div class="finding-label">Paid findings</div>
+    <p class="finding-text">One Critical and one High in smart contracts, both paid through HackenProof.</p>
+    <a class="finding-link" href="https://hackenproof.com/hackers/Apex" target="_blank" rel="noopener">HackenProof profile ↗</a>
   </div>
 </section>
 
