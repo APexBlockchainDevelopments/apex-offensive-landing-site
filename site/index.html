@@ -602,7 +602,7 @@
   /* ─── STATS ROW ─── */
   .stats-row {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1px;
     background: var(--border);
     border: 1px solid var(--border);
@@ -882,7 +882,6 @@
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .diff-layout { grid-template-columns: 1fr; }
     .proof-grid { grid-template-columns: repeat(2, 1fr); }
-    .stats-row { grid-template-columns: repeat(2, 1fr); }
     .contact-layout { grid-template-columns: 1fr; }
     #services .intro { grid-template-columns: 1fr; gap: 24px; }
   }
@@ -898,6 +897,7 @@
     .proof-head { grid-template-columns: 1fr; gap: 24px; }
     .stats-row { grid-template-columns: 1fr 1fr; }
     .stat-cell { padding: 24px 18px; }
+    .stat-cell:last-child { grid-column: 1 / -1; }
     .stat-num { font-size: 34px; }
     .finding-row { grid-template-columns: 1fr; gap: 14px; padding: 24px; }
     .work-rows { margin-top: 24px; }
@@ -1212,7 +1212,7 @@
   <div class="section-label">Exploit Scenarios</div>
   <div class="proof-head">
     <h2>What real<br><em>exploitation</em> looks like.</h2>
-    <p style="font-size:15px;font-weight:300;color:var(--text-muted);line-height:1.8;">Representative scenarios from our engagements—demonstrating the types of exploit chains and impact-level findings we uncover. Details redacted for client confidentiality.</p>
+    <p style="font-size:15px;font-weight:300;color:var(--text-muted);line-height:1.8;">Example scenarios. They show the kinds of attack chains we test for.</p>
   </div>
 
   <div class="proof-grid">
@@ -1284,10 +1284,6 @@
   </div>
 
   <div class="stats-row">
-    <div class="stat-cell">
-      <div class="stat-num">100<span>%</span></div>
-      <div class="stat-label">of engagements yielded critical or high findings</div>
-    </div>
     <div class="stat-cell">
       <div class="stat-num">4<span>+</span></div>
       <div class="stat-label">distinct attack surface categories covered</div>
