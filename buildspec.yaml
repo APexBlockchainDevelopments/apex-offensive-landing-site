@@ -10,6 +10,11 @@ phases:
   install:
     runtime-versions:
       nodejs: 22
+  pre_build:
+    on-failure: ABORT
+    commands:
+      - echo "Checking the page against the live Content-Security-Policy..."
+      - node check-csp.mjs
   build:
     commands:
       - echo "Syncing site folder to S3..."
