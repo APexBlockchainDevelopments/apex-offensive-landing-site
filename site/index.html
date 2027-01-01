@@ -528,7 +528,7 @@
   }
 
   /* ─── PROOF SECTION ─── */
-  #proof .proof-grid {
+  .proof-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1px;
@@ -638,7 +638,7 @@
   /* ─── PAID FINDINGS ─── */
   .finding-row {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr 170px;
     gap: 40px;
     align-items: baseline;
     margin-top: 12px;
@@ -673,6 +673,37 @@
   }
 
   .finding-link:hover { border-bottom-color: var(--text); }
+
+  /* ─── PUBLIC WORK ─── */
+  .work-rows { margin-top: 48px; }
+  .work-rows + .proof-grid { margin-top: 12px; }
+
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .work-area {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 16px;
+  }
+
+  .work-card .proof-desc { font-size: 14px; color: #a3a3a3; }
+
+  .work-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    margin-top: auto;
+  }
+
+  .finding-row .work-links { flex-direction: column; align-items: flex-start; margin-top: 0; }
+  .work-more { margin-top: 32px; }
 
   /* ─── CONTACT ─── */
   #contact { background: var(--bg-2); }
@@ -824,6 +855,9 @@
     letter-spacing: 0.06em;
   }
 
+  .footer-links { display: flex; align-items: center; gap: 32px; }
+  .footer-links .finding-link { font-size: 11px; }
+
   /* ─── LOAD ANIMATION ─── */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -847,7 +881,7 @@
     .hero-sidebar { display: none; }
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .diff-layout { grid-template-columns: 1fr; }
-    #proof .proof-grid { grid-template-columns: repeat(2, 1fr); }
+    .proof-grid { grid-template-columns: repeat(2, 1fr); }
     .stats-row { grid-template-columns: repeat(2, 1fr); }
     .contact-layout { grid-template-columns: 1fr; }
     #services .intro { grid-template-columns: 1fr; gap: 24px; }
@@ -857,14 +891,21 @@
     nav { padding: 0 24px; }
     section, #hero { padding-left: 24px; padding-right: 24px; }
     .nav-links { display: none; }
+    h1 { font-size: clamp(34px, 11.2vw, 48px); }
+    .hero-actions { flex-wrap: wrap; }
     .services-grid { grid-template-columns: 1fr; }
-    #proof .proof-grid { grid-template-columns: 1fr; }
+    .proof-grid { grid-template-columns: 1fr; }
     .proof-head { grid-template-columns: 1fr; gap: 24px; }
     .stats-row { grid-template-columns: 1fr 1fr; }
     .stat-cell { padding: 24px 18px; }
     .stat-num { font-size: 34px; }
     .finding-row { grid-template-columns: 1fr; gap: 14px; padding: 24px; }
-    footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+    .work-rows { margin-top: 24px; }
+    .work-card { padding: 24px; }
+    .work-area { margin-bottom: 10px; }
+    .work-card .proof-desc { margin-bottom: 18px; }
+    footer, .footer-links { flex-direction: column; gap: 12px; }
+    footer { padding: 24px; text-align: center; }
     .form-row { grid-template-columns: 1fr; }
   }
 </style>
@@ -877,7 +918,7 @@
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
     <li><a href="#differentiator">Approach</a></li>
-    <li><a href="#proof">Work</a></li>
+    <li><a href="#work">Work</a></li>
     <li><a href="#contact" class="nav-cta">Request Assessment</a></li>
   </ul>
 </nav>
@@ -1097,6 +1138,75 @@
   </div>
 </section>
 
+<!-- PUBLIC WORK -->
+<section id="work">
+  <div class="section-label">Public Work</div>
+  <div class="proof-head">
+    <h2>Work you can<br><em>check yourself.</em></h2>
+    <p style="font-size:15px;font-weight:300;color:#a3a3a3;line-height:1.8;">AI agents, web apps, AWS and smart contracts. The attacks are in the repos, and you can run them on your own machine.</p>
+  </div>
+
+  <div class="work-rows">
+    <div class="finding-row">
+      <div class="finding-label">Paid findings</div>
+      <p class="finding-text">One Critical and one High in smart contracts, both paid through HackenProof.</p>
+      <a class="finding-link" href="https://hackenproof.com/hackers/Apex" target="_blank" rel="noopener">HackenProof profile ↗</a>
+    </div>
+
+    <div class="finding-row">
+      <div class="finding-label">Public report</div>
+      <p class="finding-text">Code4rena's report credits us, as APex, with a High severity finding in K2, a lending protocol on Stellar: borrowers could make a bad loan impossible to liquidate. Our repo has a proof, a fix and two more reviews.</p>
+      <div class="work-links"><a class="finding-link" href="https://code4rena.com/reports/2026-04-k2#h-12-zero-balance-collateral-opt-in-can-make-unhealthy-positions-unliquidatable" target="_blank" rel="noopener">Code4rena's report ↗</a><a class="finding-link" href="https://github.com/APexBlockchainDevelopments/security-reviews" target="_blank" rel="noopener">Our reviews ↗</a></div>
+    </div>
+  </div>
+
+  <div class="proof-grid">
+    <div class="proof-card work-card">
+      <div class="work-area">AI agents</div>
+      <h3 class="proof-title">An attack lab for AI agents</h3>
+      <p class="proof-desc">It assumes that the model falls for every attack. Seven of them work on a shop's support agent, and seven rules stop them all.</p>
+      <div class="work-links"><a class="finding-link" href="https://github.com/APexBlockchainDevelopments/agent-attack-lab" target="_blank" rel="noopener">Open the lab ↗</a></div>
+    </div>
+
+    <div class="proof-card work-card">
+      <div class="work-area">Web apps</div>
+      <h3 class="proof-title">Does the security fix hold?</h3>
+      <p class="proof-desc">Our patch verifier attacks the old and the new version of an app in a sealed network. Vite, which many websites are built with, needed five fixes for one hole in 2025. The tool fails the first four and passes the fifth.</p>
+      <div class="work-links"><a class="finding-link" href="https://github.com/APexBlockchainDevelopments/patch-verifier" target="_blank" rel="noopener">See the tool ↗</a></div>
+    </div>
+
+    <div class="proof-card work-card">
+      <div class="work-area">AI-written code</div>
+      <h3 class="proof-title">A payments API that passed every check</h3>
+      <p class="proof-desc">Two code scanners found nothing and its own tests passed. An AI agent we told to steal from it came back with seven working attacks.</p>
+      <div class="work-links"><a class="finding-link" href="https://github.com/APexBlockchainDevelopments/secdev-demo" target="_blank" rel="noopener">See all seven ↗</a></div>
+    </div>
+
+    <div class="proof-card work-card">
+      <div class="work-area">AWS</div>
+      <h3 class="proof-title">An alarm for code you didn't ship</h3>
+      <p class="proof-desc">If somebody swaps the code of an AWS Lambda function, Terraform still says "No changes." Our alarm mails you within minutes. We tested it by attacking it in a simulated AWS account.</p>
+      <div class="work-links"><a class="finding-link" href="https://github.com/APexBlockchainDevelopments/aws-tamper-alarm" target="_blank" rel="noopener">See the alarm ↗</a></div>
+    </div>
+
+    <div class="proof-card work-card">
+      <div class="work-area">DeFi</div>
+      <h3 class="proof-title">A stablecoin pool on Uniswap v4</h3>
+      <p class="proof-desc">In a test with $2 million in it, one planted rounding mistake costs $1,994,267. A second attack got past our first fix and both fuzzers. Both are closed.</p>
+      <div class="work-links"><a class="finding-link" href="https://github.com/APexBlockchainDevelopments/uniswap-v4-stableswap-hook" target="_blank" rel="noopener">See the attacks ↗</a></div>
+    </div>
+
+    <div class="proof-card work-card">
+      <div class="work-area">Lending</div>
+      <h3 class="proof-title">Our own lending contract, drained and fixed</h3>
+      <p class="proof-desc">Its 29 tests passed while anyone could drain it. 11 findings, two of them critical. Ten are fixed, and a formal proof shows that active loans stay backed, for standard ERC20 tokens.</p>
+      <div class="work-links"><a class="finding-link" href="https://github.com/APexBlockchainDevelopments/Decentralized-Loan-Market-Place/blob/main/audit/REPORT.md" target="_blank" rel="noopener">Read the report ↗</a><a class="finding-link" href="https://github.com/APexBlockchainDevelopments/solana-loan-marketplace" target="_blank" rel="noopener">Solana version ↗</a></div>
+    </div>
+  </div>
+
+  <p class="work-more"><a class="finding-link" href="https://github.com/APexBlockchainDevelopments" target="_blank" rel="noopener">All our public code on GitHub ↗</a></p>
+</section>
+
 <!-- PROOF -->
 <section id="proof">
   <div class="section-label">Exploit Scenarios</div>
@@ -1191,12 +1301,6 @@
       <div class="stat-label">kill chain documented, not just individual findings</div>
     </div>
   </div>
-
-  <div class="finding-row">
-    <div class="finding-label">Paid findings</div>
-    <p class="finding-text">One Critical and one High in smart contracts, both paid through HackenProof.</p>
-    <a class="finding-link" href="https://hackenproof.com/hackers/Apex" target="_blank" rel="noopener">HackenProof profile ↗</a>
-  </div>
 </section>
 
 <!-- CONTACT -->
@@ -1285,7 +1389,10 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">APex<span>.</span>Offensive</div>
-  <div class="footer-copy">© 2026 APex Offensive. All rights reserved.</div>
+  <div class="footer-links">
+    <a class="finding-link" href="https://github.com/APexBlockchainDevelopments" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="footer-copy">© 2026 APex Offensive. All rights reserved.</div>
+  </div>
 </footer>
 
 <!-- Research instrumentation. Point __APEX_TELEMETRY_API__ at the CloudFront hostname
